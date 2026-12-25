@@ -205,7 +205,7 @@ function Footer() {
               </li>
             ))}
             <li>
-              <a href="https://misrata.sudaf.ly">{ar ? "منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}</a>
+              <a href="https://misrata.sudaf.ly">{ar ? "مسار مصراتة MASAR" : "MASAR Misurata"}</a>
             </li>
           </ul>
         </div>
@@ -419,9 +419,9 @@ function MisrataPlatform() {
     <section className="section platform-section" id="misrata">
       <div className="container platform-inner">
         <div className="platform-text">
-          <SectionLabel index="2026" label={ar ? "العمران · السكان · دراسات النقل والمرور" : "Urban growth · Population · Transport and traffic studies"} />
+          <SectionLabel index="2026" label={ar ? "منصة التخطيط الحضري ودراسات النقل والمرور" : "Misurata Analytics for Settlement, Access & Routes"} />
           <h2 className="reveal">
-            {ar ? "منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}
+            {ar ? "مسار مصراتة" : "MASAR Misurata"} <span className="nowrap" dir="ltr">{ar ? "MASAR" : ""}</span> <span className="platform-beta">{ar ? "تجريبي" : "Beta"}</span>
           </h2>
           <p className="platform-lead reveal">
             {ar
@@ -451,10 +451,10 @@ function MisrataPlatform() {
               : "Access is by approved accounts. Each request is reviewed before the account is activated."}
           </p>
         </div>
-        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Open the Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}>
+        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح مسار مصراتة MASAR" : "Open the MASAR Misurata platform"}>
           <img
             src="/images/misrata-platform.webp"
-            alt={ar ? "لقطة من منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي): شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta): population grid and road level of service"}
+            alt={ar ? "لقطة من مسار مصراتة MASAR: شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the MASAR Misurata platform: population grid and road level of service"}
             width="1440"
             height="900"
             loading="lazy"
@@ -640,6 +640,7 @@ function HomePage() {
 
   return (
     <>
+      <MisrataPlatform />
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-content">
@@ -675,7 +676,6 @@ function HomePage() {
       </section>
 
       <NumbersBand />
-      <MisrataPlatform />
       <ServiceIndex />
       <ProcessSection />
       <PillarsSection />

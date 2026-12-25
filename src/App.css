@@ -4082,3 +4082,21 @@ details[open] .faq-ic::after {
 .nowrap {
   white-space: nowrap;
 }
+
+.platform-beta {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-500);
+  border: 1px solid rgba(214, 180, 106, 0.55);
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-inline-start: 8px;
+}
+
+.platform-section {
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(214, 180, 106, 0.25);
+}
