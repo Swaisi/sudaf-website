@@ -4100,3 +4100,33 @@ details[open] .faq-ic::after {
   padding: 56px 0;
   border-bottom: 1px solid rgba(214, 180, 106, 0.25);
 }
+
+/* ---------- MASAR animated banner (home, above the platform section) ---------- */
+.masar-banner {
+  display: block;
+  margin-block-end: clamp(28px, 4vw, 52px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 180, 106, 0.35);
+  background: #07101f;
+  aspect-ratio: 4 / 1;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.masar-banner video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.masar-banner.is-ar video {
+  object-position: right center;
+}
+@media (max-width: 720px) {
+  /* keep the text side of the banner legible on phones: crop the map side */
+  .masar-banner {
+    aspect-ratio: auto;
+    height: 190px;
+    border-radius: 14px;
+  }
+}

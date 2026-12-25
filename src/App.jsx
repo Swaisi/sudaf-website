@@ -395,6 +395,49 @@ function NumbersBand() {
 const MISRATA_URL = "https://misrata.sudaf.ly";
 
 // Misrata urban platform: short brief of the study and the users' entrance (the platform itself is account-gated).
+function MasarBanner() {
+  const { ar } = useLang();
+  const ref = useRef(null);
+  const lang = ar ? "ar" : "en";
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      v.pause();
+      return;
+    }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }, [lang]);
+  return (
+    <a
+      className={"masar-banner reveal" + (ar ? " is-ar" : "")}
+      href={MISRATA_URL}
+      aria-label={
+        ar
+          ? "مسار مصراتة MASAR (تجريبي): منصة التخطيط الحضري ودراسات النقل والمرور. فتح المنصة"
+          : "MASAR Misurata (Beta): urban planning and transport & traffic studies platform. Open the platform"
+      }
+    >
+      <video
+        key={lang}
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={`/images/masar-banner-${lang}.webp`}
+        width="1600"
+        height="400"
+        aria-hidden="true"
+      >
+        <source src={`/images/masar-banner-${lang}.mp4`} type="video/mp4" />
+      </video>
+    </a>
+  );
+}
+
 function MisrataPlatform() {
   const { ar } = useLang();
   const points = [
@@ -417,6 +460,9 @@ function MisrataPlatform() {
   ];
   return (
     <section className="section platform-section" id="misrata">
+      <div className="container">
+        <MasarBanner />
+      </div>
       <div className="container platform-inner">
         <div className="platform-text">
           <SectionLabel index="2026" label={ar ? "منصة التخطيط الحضري ودراسات النقل والمرور" : "Misurata Analytics for Settlement, Access & Routes"} />
