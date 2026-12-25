@@ -224,7 +224,6 @@ export const services = [
 export const contact = {
   phones: [
     { display: "+218 91 405 4929", tel: "+218914054929" },
-    { display: "+218 91 571 8567", tel: "+218915718567" },
   ],
   whatsapp: "https://wa.me/218914054929",
   email: "info@sudaf.ly",

@@ -204,6 +204,9 @@ function Footer() {
                 <Link to={pagePath(item.path, lang)}>{ar ? item.ar : item.en}</Link>
               </li>
             ))}
+            <li>
+              <a href="https://misrata.sudaf.ly">{ar ? "منصة مصراتة العمرانية" : "Misurata Urban Platform"}</a>
+            </li>
           </ul>
         </div>
 
@@ -384,6 +387,79 @@ function NumbersBand() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+const MISRATA_URL = "https://misrata.sudaf.ly";
+
+// Misrata urban platform: short brief of the study and the users' entrance (the platform itself is account-gated).
+function MisrataPlatform() {
+  const { ar } = useLang();
+  const points = [
+    {
+      en: "Urban growth 2000–2026 traced at building level: 183,949 building footprints from open sources and satellite imagery.",
+      ar: "النمو العمراني 2000–2026 على مستوى المبنى: 183,949 مبنى من المصادر المفتوحة وصور الأقمار الصناعية.",
+    },
+    {
+      en: "Population distribution and settlement clusters classified by the Degree of Urbanisation method.",
+      ar: "توزيع السكان وتصنيف التجمعات السكانية وفق منهجية درجة التحضر.",
+    },
+    {
+      en: "Estimated traffic model: level of service on roads and junctions, ready to take traffic counts later.",
+      ar: "نموذج مروري تقديري: مستوى الخدمة على الطرق والتقاطعات، وجاهز لدمج العد المروري لاحقًا.",
+    },
+    {
+      en: "Map printing at whole-number scales, from A4 to A0.",
+      ar: "إخراج الخرائط وطباعتها بمقاييس رسم صحيحة من A4 إلى A0.",
+    },
+  ];
+  return (
+    <section className="section platform-section" id="misrata">
+      <div className="container platform-inner">
+        <div className="platform-text">
+          <SectionLabel index="2026" label={ar ? "دراسة مدينة مصراتة" : "Misurata city study"} />
+          <h2 className="reveal">
+            {ar ? "منصة مصراتة العمرانية" : "Misurata Urban Platform"} <span className="nowrap">2000–2026</span>
+          </h2>
+          <p className="platform-lead reveal">
+            {ar
+              ? "دراسة غير تجارية تعدّها سدف لمساعدة المتخصصين وأصحاب القرار على فهم نمو المدينة وحركة المرور فيها، معروضة على خريطة تفاعلية واحدة. النتائج أولية وتقديرية إلى حين اكتمال التحقق."
+              : "A non-commercial study by Sudaf to help specialists and decision makers understand how the city has grown and how its traffic moves, presented on one interactive map. Results are preliminary estimates until validation is complete."}
+          </p>
+          <ul className="platform-points">
+            {points.map((pt) => (
+              <li key={pt.en} className="reveal">
+                <Icon name="check" size={18} />
+                <span>{ar ? pt.ar : pt.en}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="platform-actions reveal">
+            <a className="btn" href={MISRATA_URL}>
+              {ar ? "دخول المستخدمين" : "User sign-in"}
+              <ArrowBadge />
+            </a>
+            <a className="btn outline" href={MISRATA_URL + "/?t=r"}>
+              {ar ? "طلب صلاحية دخول" : "Request access"}
+            </a>
+          </div>
+          <p className="platform-note reveal">
+            {ar
+              ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
+              : "Access is by approved accounts. Each request is reviewed before the account is activated."}
+          </p>
+        </div>
+        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح منصة مصراتة العمرانية" : "Open the Misurata Urban Platform"}>
+          <img
+            src="/images/misrata-platform.webp"
+            alt={ar ? "لقطة من منصة مصراتة العمرانية: شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the Misurata Urban Platform: population grid and road level of service"}
+            width="1440"
+            height="900"
+            loading="lazy"
+          />
+        </a>
       </div>
     </section>
   );
@@ -599,6 +675,7 @@ function HomePage() {
       </section>
 
       <NumbersBand />
+      <MisrataPlatform />
       <ServiceIndex />
       <ProcessSection />
       <PillarsSection />

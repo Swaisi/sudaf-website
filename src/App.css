@@ -3978,3 +3978,107 @@ details[open] .faq-ic::after {
   font-size: 0.82rem;
   line-height: 1.6;
 }
+
+/* ---------- Misrata urban platform (home) ---------- */
+
+.platform-section {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(214, 180, 106, 0.14), transparent 42%),
+    var(--navy-900);
+  color: #ffffff;
+}
+
+.platform-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.platform-section .section-label {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.platform-section .section-label .idx {
+  color: var(--gold-500);
+}
+
+.platform-section h2 {
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.platform-lead {
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 56ch;
+}
+
+.platform-points {
+  list-style: none;
+  margin: 22px 0 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.platform-points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+}
+
+.platform-points svg {
+  flex: none;
+  margin-top: 5px;
+  color: var(--gold-500);
+}
+
+.platform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.platform-note {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.platform-shot {
+  display: block;
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+  background: var(--navy-700);
+}
+
+.platform-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+
+.platform-shot:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+  .platform-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-shot img {
+    transition: none;
+  }
+  .platform-shot:hover img {
+    transform: none;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
