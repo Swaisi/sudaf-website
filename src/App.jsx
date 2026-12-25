@@ -469,6 +469,15 @@ function MisrataPlatform() {
       ar: "إخراج الخرائط وطباعتها بمقاييس رسم صحيحة من A4 إلى A0.",
     },
   ];
+  const facts = [
+    { en: ["Period", "2000 to 2026"], ar: ["الفترة", "من 2000 إلى 2026"] },
+    { en: ["Buildings", "183,949 footprints"], ar: ["المباني", "183,949 مبنى"] },
+    { en: ["Population", "1 km grid, Degree of Urbanisation classes"], ar: ["السكان", "شبكة 1 كم وتصنيف درجة التحضر"] },
+    { en: ["Traffic", "Four-step model, weekday peak hour 12:00 to 13:00"], ar: ["المرور", "نموذج رباعي المراحل، ساعة الذروة 12:00 إلى 13:00"] },
+    { en: ["Coordinates", "LGD2006"], ar: ["نظام الإحداثيات", "LGD2006"] },
+    { en: ["Sources", "OpenStreetMap, Overture Maps, WorldPop, IOM DTM and satellite imagery"], ar: ["المصادر", "OpenStreetMap، Overture Maps، WorldPop، IOM DTM، وصور الأقمار الصناعية"] },
+    { en: ["Status", "Preliminary estimates, no field traffic counts yet"], ar: ["الحالة", "نتائج أولية وتقديرية، دون عدّ مروري ميداني حتى الآن"] },
+  ];
   return (
     <section className="platform-section" id="misrata">
       <MasarBanner />
@@ -509,6 +518,20 @@ function MisrataPlatform() {
               loading="lazy"
             />
           </a>
+          <aside className="platform-facts reveal" aria-label={ar ? "عن الدراسة" : "About the study"}>
+            <h3>{ar ? "عن الدراسة" : "About the study"}</h3>
+            <dl>
+              {facts.map((f) => {
+                const [k, v] = ar ? f.ar : f.en;
+                return (
+                  <div key={f.en[0]}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </aside>
         </div>
         <ul className="platform-points">
           {points.map((pt, i) => (

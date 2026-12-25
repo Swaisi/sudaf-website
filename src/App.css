@@ -4192,3 +4192,91 @@ details[open] .faq-ic::after {
     height: 270px;
   }
 }
+
+/* platform section: real Misurata road network as a faint backdrop, wider layout on large screens */
+.platform-section {
+  position: relative;
+  overflow: hidden;
+}
+.platform-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/misrata-roads-bg.webp") center / cover no-repeat;
+  opacity: 0.26;
+  pointer-events: none;
+}
+.platform-section > * {
+  position: relative;
+  z-index: 1;
+}
+.platform-body {
+  max-width: min(1680px, 94vw);
+}
+.platform-facts {
+  grid-column: 1 / -1;
+  border: 1px solid rgba(214, 180, 106, 0.3);
+  background: rgba(7, 16, 31, 0.55);
+  padding: 22px 24px 8px;
+}
+.platform-facts h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-500);
+  margin-block-end: 12px;
+}
+.platform-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  column-gap: 28px;
+}
+.platform-facts dl > div {
+  padding: 11px 0 12px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+}
+.platform-facts dt {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-block-end: 2px;
+}
+.platform-facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+@media (min-width: 1500px) {
+  .platform-inner {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) minmax(300px, 0.62fr);
+    gap: 44px;
+    align-items: stretch;
+  }
+  .platform-text {
+    align-self: center;
+  }
+  .platform-shot {
+    align-self: center;
+  }
+  .platform-facts {
+    grid-column: auto;
+  }
+  .platform-facts dl {
+    grid-template-columns: 1fr;
+  }
+  .platform-section h2 {
+    font-size: 40px;
+  }
+  .platform-lead {
+    font-size: 17.5px;
+  }
+  .platform-points li {
+    font-size: 16.5px;
+    padding: 24px 24px 28px;
+  }
+}
+@media (max-width: 720px) {
+  .platform-body {
+    max-width: 100%;
+  }
+}
