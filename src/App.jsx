@@ -205,7 +205,7 @@ function Footer() {
               </li>
             ))}
             <li>
-              <a href="https://misrata.sudaf.ly">{ar ? "منصة مصراتة العمرانية" : "Misurata Urban Platform"}</a>
+              <a href="https://misrata.sudaf.ly">{ar ? "منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}</a>
             </li>
           </ul>
         </div>
@@ -419,9 +419,9 @@ function MisrataPlatform() {
     <section className="section platform-section" id="misrata">
       <div className="container platform-inner">
         <div className="platform-text">
-          <SectionLabel index="2026" label={ar ? "دراسة مدينة مصراتة" : "Misurata city study"} />
+          <SectionLabel index="2026" label={ar ? "العمران · السكان · دراسات النقل والمرور" : "Urban growth · Population · Transport and traffic studies"} />
           <h2 className="reveal">
-            {ar ? "منصة مصراتة العمرانية" : "Misurata Urban Platform"} <span className="nowrap">2000–2026</span>
+            {ar ? "منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}
           </h2>
           <p className="platform-lead reveal">
             {ar
@@ -451,10 +451,10 @@ function MisrataPlatform() {
               : "Access is by approved accounts. Each request is reviewed before the account is activated."}
           </p>
         </div>
-        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح منصة مصراتة العمرانية" : "Open the Misurata Urban Platform"}>
+        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي)" : "Open the Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta)"}>
           <img
             src="/images/misrata-platform.webp"
-            alt={ar ? "لقطة من منصة مصراتة العمرانية: شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the Misurata Urban Platform: population grid and road level of service"}
+            alt={ar ? "لقطة من منصة مصراتة للتخطيط الحضري وهندسة النقل والمرور (تجريبي): شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the Misurata Urban Planning and Transport & Traffic Engineering Platform (Beta): population grid and road level of service"}
             width="1440"
             height="900"
             loading="lazy"
