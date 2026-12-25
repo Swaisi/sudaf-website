@@ -449,8 +449,14 @@ function MasarBanner() {
   );
 }
 
+// Free entry to the platform ends at this moment (4 Jan 2027, 21:03 Libya time); the platform enforces it itself,
+// this only switches the wording here back to approved accounts.
+const MASAR_FREE_UNTIL = Date.parse("2027-01-04T19:03:00Z");
+const MASAR_FEEDBACK_EMAIL = "radwan@sudaf.ly";
+
 function MisrataPlatform() {
   const { ar } = useLang();
+  const free = Date.now() < MASAR_FREE_UNTIL;
   const points = [
     {
       en: "Urban growth 2000–2026 traced at building level: 183,949 building footprints from open sources and satellite imagery.",
@@ -496,18 +502,34 @@ function MisrataPlatform() {
             </p>
             <div className="platform-actions reveal">
               <a className="btn" href={MISRATA_URL}>
-                {ar ? "دخول المستخدمين" : "User sign-in"}
+                {free ? (ar ? "دخول مجاني" : "Free entry") : ar ? "دخول المستخدمين" : "User sign-in"}
                 <ArrowBadge />
               </a>
-              <a className="btn outline" href={MISRATA_URL + "/?t=r"}>
-                {ar ? "طلب صلاحية دخول" : "Request access"}
-              </a>
+              {free ? (
+                <a className="btn outline" href={"mailto:" + MASAR_FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("MASAR Misurata")}>
+                  {ar ? "أرسل رأيك" : "Send your feedback"}
+                </a>
+              ) : (
+                <a className="btn outline" href={MISRATA_URL + "/?t=r"}>
+                  {ar ? "طلب صلاحية دخول" : "Request access"}
+                </a>
+              )}
             </div>
             <p className="platform-note reveal">
-              {ar
-                ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
-                : "Access is by approved accounts. Each request is reviewed before the account is activated."}
+              {free
+                ? ar
+                  ? "الدخول مجاني لفترة محدودة حتى 4 يناير 2027: اكتب اسمك وبريدك الإلكتروني وادخل مباشرة. بعدها يعود الدخول بحسابات معتمدة."
+                  : "Entry is free for a limited time, until 4 January 2027: enter your name and e-mail and go straight in. After that, access returns to approved accounts."
+                : ar
+                  ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
+                  : "Access is by approved accounts. Each request is reviewed before the account is activated."}
             </p>
+            {free && (
+              <p className="platform-note reveal">
+                {ar ? "نرحّب بآرائكم وملاحظاتكم على المنصة عبر " : "We welcome your opinions and comments on the platform at "}
+                <a href={"mailto:" + MASAR_FEEDBACK_EMAIL} dir="ltr">{MASAR_FEEDBACK_EMAIL}</a>
+              </p>
+            )}
           </div>
           <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح مسار مصراتة MASAR" : "Open the MASAR Misurata platform"}>
             <img
