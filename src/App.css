@@ -4101,16 +4101,78 @@ details[open] .faq-ic::after {
   border-bottom: 1px solid rgba(214, 180, 106, 0.25);
 }
 
-/* ---------- MASAR animated banner (home, above the platform section) ---------- */
+/* ---------- MASAR animated banner: full-width opener of the home page ---------- */
+.platform-section {
+  padding: 0 0 64px;
+}
+.platform-body {
+  padding-block-start: clamp(36px, 5vw, 64px);
+}
+.platform-inner {
+  align-items: center;
+}
+.platform-section h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.35;
+}
+.platform-lead {
+  margin-block-end: 26px;
+}
+.platform-shot {
+  border: 1px solid rgba(214, 180, 106, 0.3);
+}
+.platform-points {
+  margin: clamp(32px, 4vw, 52px) 0 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.platform-points li {
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-block-start: 2px solid var(--gold-500);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.platform-point-idx {
+  font-family: var(--font-head);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--gold-500);
+}
+@media (max-width: 1000px) {
+  .platform-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .platform-points {
+    grid-template-columns: 1fr;
+  }
+}
+.header.on-home {
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.header.over {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.platform-section {
+  /* the banner runs up underneath the sticky header */
+  margin-block-start: calc(-1 * var(--header-h) - 1px);
+}
 .masar-banner {
   display: block;
-  margin-block-end: clamp(28px, 4vw, 52px);
-  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  min-height: 360px;
+  max-height: 720px;
   overflow: hidden;
-  border: 1px solid rgba(214, 180, 106, 0.35);
   background: #07101f;
-  aspect-ratio: 4 / 1;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-block-end: 1px solid rgba(214, 180, 106, 0.35);
 }
 .masar-banner video {
   display: block;
@@ -4126,7 +4188,7 @@ details[open] .faq-ic::after {
   /* keep the text side of the banner legible on phones: crop the map side */
   .masar-banner {
     aspect-ratio: auto;
-    height: 190px;
-    border-radius: 14px;
+    min-height: 0;
+    height: 270px;
   }
 }

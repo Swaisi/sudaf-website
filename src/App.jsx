@@ -116,8 +116,19 @@ function Header() {
 
   const otherLangPath = pagePath(stripLang(pathname), ar ? "en" : "ar");
 
+  // On the home page the header floats transparent over the MASAR banner until the page is scrolled.
+  const isHome = stripLang(pathname) === "" || stripLang(pathname) === "/";
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const over = isHome && atTop && !menuOpen;
+
   return (
-    <header className="header">
+    <header className={"header" + (isHome ? " on-home" : "") + (over ? " over" : "")}>
       <div className="container header-inner">
         <Link to={pagePath("", lang)} className="logo-container">
           <img src="/logo.svg" alt="Sudaf Logo" className="logo" width="44" height="67" />
@@ -412,7 +423,7 @@ function MasarBanner() {
   }, [lang]);
   return (
     <a
-      className={"masar-banner reveal" + (ar ? " is-ar" : "")}
+      className={"masar-banner" + (ar ? " is-ar" : "")}
       href={MISRATA_URL}
       aria-label={
         ar
@@ -428,8 +439,8 @@ function MasarBanner() {
         playsInline
         preload="metadata"
         poster={`/images/masar-banner-${lang}.webp`}
-        width="1600"
-        height="400"
+        width="1920"
+        height="600"
         aria-hidden="true"
       >
         <source src={`/images/masar-banner-${lang}.mp4`} type="video/mp4" />
@@ -459,53 +470,54 @@ function MisrataPlatform() {
     },
   ];
   return (
-    <section className="section platform-section" id="misrata">
-      <div className="container">
-        <MasarBanner />
-      </div>
-      <div className="container platform-inner">
-        <div className="platform-text">
-          <SectionLabel index="2026" label={ar ? "منصة التخطيط الحضري ودراسات النقل والمرور" : "Misurata Analytics for Settlement, Access & Routes"} />
-          <h2 className="reveal">
-            {ar ? "مسار مصراتة" : "MASAR Misurata"} <span className="nowrap" dir="ltr">{ar ? "MASAR" : ""}</span> <span className="platform-beta">{ar ? "تجريبي" : "Beta"}</span>
-          </h2>
-          <p className="platform-lead reveal">
-            {ar
-              ? "دراسة غير تجارية تعدّها سدف لمساعدة المتخصصين وأصحاب القرار على فهم نمو المدينة وحركة المرور فيها، معروضة على خريطة تفاعلية واحدة. النتائج أولية وتقديرية إلى حين اكتمال التحقق."
-              : "A non-commercial study by Sudaf to help specialists and decision makers understand how the city has grown and how its traffic moves, presented on one interactive map. Results are preliminary estimates until validation is complete."}
-          </p>
-          <ul className="platform-points">
-            {points.map((pt) => (
-              <li key={pt.en} className="reveal">
-                <Icon name="check" size={18} />
-                <span>{ar ? pt.ar : pt.en}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="platform-actions reveal">
-            <a className="btn" href={MISRATA_URL}>
-              {ar ? "دخول المستخدمين" : "User sign-in"}
-              <ArrowBadge />
-            </a>
-            <a className="btn outline" href={MISRATA_URL + "/?t=r"}>
-              {ar ? "طلب صلاحية دخول" : "Request access"}
-            </a>
+    <section className="platform-section" id="misrata">
+      <MasarBanner />
+      <div className="container platform-body">
+        <div className="platform-inner">
+          <div className="platform-text">
+            <SectionLabel index="2026" label={ar ? "دراسة مدينة مصراتة" : "Misurata city study"} />
+            <h2 className="reveal">
+              {ar ? "خريطة تفاعلية واحدة لنمو المدينة وحركة المرور" : "One interactive map of the city's growth and traffic"}
+              <span className="platform-beta">{ar ? "تجريبي" : "Beta"}</span>
+            </h2>
+            <p className="platform-lead reveal">
+              {ar
+                ? "دراسة غير تجارية تعدّها سدف لمساعدة المتخصصين وأصحاب القرار على فهم نمو المدينة وحركة المرور فيها، معروضة على خريطة تفاعلية واحدة. النتائج أولية وتقديرية إلى حين اكتمال التحقق."
+                : "A non-commercial study by Sudaf to help specialists and decision makers understand how the city has grown and how its traffic moves, presented on one interactive map. Results are preliminary estimates until validation is complete."}
+            </p>
+            <div className="platform-actions reveal">
+              <a className="btn" href={MISRATA_URL}>
+                {ar ? "دخول المستخدمين" : "User sign-in"}
+                <ArrowBadge />
+              </a>
+              <a className="btn outline" href={MISRATA_URL + "/?t=r"}>
+                {ar ? "طلب صلاحية دخول" : "Request access"}
+              </a>
+            </div>
+            <p className="platform-note reveal">
+              {ar
+                ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
+                : "Access is by approved accounts. Each request is reviewed before the account is activated."}
+            </p>
           </div>
-          <p className="platform-note reveal">
-            {ar
-              ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
-              : "Access is by approved accounts. Each request is reviewed before the account is activated."}
-          </p>
+          <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح مسار مصراتة MASAR" : "Open the MASAR Misurata platform"}>
+            <img
+              src="/images/misrata-platform.webp"
+              alt={ar ? "لقطة من مسار مصراتة MASAR: شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the MASAR Misurata platform: population grid and road level of service"}
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </a>
         </div>
-        <a className="platform-shot reveal" href={MISRATA_URL} aria-label={ar ? "فتح مسار مصراتة MASAR" : "Open the MASAR Misurata platform"}>
-          <img
-            src="/images/misrata-platform.webp"
-            alt={ar ? "لقطة من مسار مصراتة MASAR: شبكة السكان ومستوى الخدمة على الطرق" : "Screenshot of the MASAR Misurata platform: population grid and road level of service"}
-            width="1440"
-            height="900"
-            loading="lazy"
-          />
-        </a>
+        <ul className="platform-points">
+          {points.map((pt, i) => (
+            <li key={pt.en} className="reveal">
+              <span className="platform-point-idx">{String(i + 1).padStart(2, "0")}</span>
+              <span>{ar ? pt.ar : pt.en}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -723,9 +735,9 @@ function HomePage() {
 
       <NumbersBand />
       <ServiceIndex />
-      <ProcessSection />
       <PillarsSection />
       <ToolsMarquee />
+      <ProcessSection />
       <FaqSection />
     </>
   );
