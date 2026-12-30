@@ -449,9 +449,9 @@ function MasarBanner() {
   );
 }
 
-// Free entry to the platform ends at this moment (4 Jan 2027, 21:03 Libya time); the platform enforces it itself,
-// this only switches the wording here back to approved accounts.
-const MASAR_FREE_UNTIL = Date.parse("2027-01-04T19:03:00Z");
+// Free entry to the platform ended at this moment (30 Dec 2026, 16:45 Libya time; closed early by the owner);
+// the platform enforces it itself, this only switches the wording here back to approved accounts.
+const MASAR_FREE_UNTIL = Date.parse("2026-12-30T14:45:00Z");
 const MASAR_FEEDBACK_EMAIL = "radwan@sudaf.ly";
 
 function MisrataPlatform() {
@@ -521,8 +521,8 @@ function MisrataPlatform() {
                   ? "الدخول مجاني لفترة محدودة حتى 4 يناير 2027: اكتب اسمك وبريدك الإلكتروني وادخل مباشرة. بعدها يعود الدخول بحسابات معتمدة."
                   : "Entry is free for a limited time, until 4 January 2027: enter your name and e-mail and go straight in. After that, access returns to approved accounts."
                 : ar
-                  ? "الدخول بحسابات معتمدة. يُراجع كل طلب قبل تفعيل الحساب."
-                  : "Access is by approved accounts. Each request is reviewed before the account is activated."}
+                  ? "الدخول بحسابات معتمدة ببريد إلكتروني حقيقي. يُراجع كل طلب، ويُفعَّل الحساب برسالة تفعيل تصل إلى البريد."
+                  : "Access is by approved accounts on a real e-mail address. Each request is reviewed, and the account is activated through a message sent to that e-mail."}
             </p>
             {free && (
               <p className="platform-note reveal">
