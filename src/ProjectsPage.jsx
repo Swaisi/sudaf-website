@@ -1,4 +1,4 @@
-import { projects } from "./data";
+import { useContent } from "./content";
 import { Icon } from "./icons";
 
 // Schematic plan icons of interchange forms (not to scale).
@@ -152,7 +152,7 @@ function CaseStudy({ p, i, ar }) {
           <section>
             <h3>{ar ? "المنهجية" : "Approach"}</h3>
             <ul className="check-list">
-              {(ar ? p.approachAr : p.approach).map((a) => (
+              {((ar ? p.approachAr : p.approach) || []).map((a) => (
                 <li key={a}>
                   <Icon name="check" size={18} />
                   <span>{a}</span>
@@ -187,6 +187,7 @@ function CaseStudy({ p, i, ar }) {
 }
 
 export default function ProjectsList({ ar }) {
+  const { projects } = useContent();
   return (
     <div className="cases">
       <p className="cases-note">

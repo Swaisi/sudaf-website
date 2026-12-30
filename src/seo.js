@@ -60,6 +60,20 @@ export const pages = [
     },
   },
   {
+    key: "news",
+    path: "news",
+    // left out of the sitemap: the page is empty until news is published from the dashboard
+    noSitemap: true,
+    en: {
+      title: "News | Sudaf Engineering Consultancy",
+      description: "News and announcements from Sudaf Engineering Consultancy, Misurata, Libya.",
+    },
+    ar: {
+      title: "الأخبار | سدف للاستشارات الهندسية",
+      description: "أخبار وإعلانات شركة سدف للاستشارات الهندسية، مصراتة، ليبيا.",
+    },
+  },
+  {
     key: "tools",
     path: "tools",
     en: {

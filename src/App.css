@@ -4280,3 +4280,134 @@ details[open] .faq-ic::after {
     max-width: 100%;
   }
 }
+
+/* =========================
+   NEWS (content dashboard)
+========================= */
+
+.news-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+.news-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.news-link:hover .news-card {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.news-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--gold-100);
+}
+
+.news-card-body {
+  padding: 18px 20px 20px;
+}
+
+.news-card time {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--gold-600);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.news-card h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--navy-800);
+  margin-bottom: 8px;
+}
+
+.news-card p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.news-clip {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-list {
+  display: grid;
+  gap: 26px;
+  max-width: 860px;
+}
+
+.news-card.full h3 {
+  font-size: 1.35rem;
+}
+
+.news-card.full {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.preview-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 9px 16px;
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.preview-bar a,
+.preview-bar button {
+  font: inherit;
+  color: var(--navy-900);
+  background: rgba(255, 255, 255, 0.55);
+  border: 0;
+  border-radius: 99px;
+  padding: 3px 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card {
+    transition: none;
+  }
+}

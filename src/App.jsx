@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
-import { services, contact, pillars, tools, about, process, faqs } from "./data";
+import { useContent, endPreview } from "./content";
 import { Icon, WhatsAppIcon } from "./icons";
 import RoundaboutSim from "./RoundaboutSim";
 import RoundaboutTool from "./RoundaboutTool";
@@ -91,6 +91,8 @@ function useReveal() {
   }, [pathname]);
 }
 
+const NEWS_NAV = { path: "news", en: "News", ar: "الأخبار" };
+
 const navItems = [
   { path: "", en: "Home", ar: "الرئيسية" },
   { path: "about", en: "About Us", ar: "من نحن" },
@@ -101,6 +103,7 @@ const navItems = [
 ];
 
 function Header() {
+  const { news } = useContent();
   const { ar, lang } = useLang();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -154,7 +157,7 @@ function Header() {
         </button>
 
         <nav className={menuOpen ? "open" : ""}>
-          {navItems.map((item) => (
+          {(news.length ? [...navItems.slice(0, 4), NEWS_NAV, ...navItems.slice(4)] : navItems).map((item) => (
             <NavLink
               key={item.path}
               className="nav-link"
@@ -175,6 +178,7 @@ function Header() {
 }
 
 function Footer() {
+  const { contact } = useContent();
   const { ar, lang } = useLang();
 
   return (
@@ -255,6 +259,7 @@ function Footer() {
 }
 
 function WhatsAppButton() {
+  const { contact } = useContent();
   const { ar } = useLang();
   return (
     <a
@@ -373,6 +378,7 @@ function SectionLabel({ index, label }) {
 }
 
 function NumbersBand() {
+  const { services, tools } = useContent();
   const { ar } = useLang();
   const items = [
     { n: services.length, en: "Specialized engineering service areas", ar: "مجالًا هندسيًا متخصصًا" },
@@ -569,6 +575,7 @@ function MisrataPlatform() {
 }
 
 function ServiceIndex() {
+  const { services } = useContent();
   const { ar, lang } = useLang();
   const [active, setActive] = useState(0);
   const s = services[active];
@@ -645,6 +652,7 @@ function ServiceIndex() {
 }
 
 function ProcessSection() {
+  const { process } = useContent();
   const { ar } = useLang();
   return (
     <section className="section process-section">
@@ -671,6 +679,7 @@ function ProcessSection() {
 }
 
 function PillarsSection() {
+  const { pillars } = useContent();
   const { ar } = useLang();
   return (
     <section className="section pillars-section">
@@ -696,6 +705,7 @@ function PillarsSection() {
 }
 
 function ToolsMarquee() {
+  const { tools } = useContent();
   const { ar } = useLang();
   const row = [...tools, ...tools];
   return (
@@ -714,6 +724,7 @@ function ToolsMarquee() {
 }
 
 function FaqSection() {
+  const { faqs } = useContent();
   const { ar } = useLang();
   return (
     <section className="section faq-section">
@@ -739,6 +750,7 @@ function FaqSection() {
 }
 
 function HomePage() {
+  const { home } = useContent();
   const { ar, lang } = useLang();
 
   return (
@@ -748,19 +760,13 @@ function HomePage() {
         <div className="container hero-inner">
           <div className="hero-content">
             <span className="eyebrow light">
-              {ar
-                ? "سدف للاستشارات الهندسية · مصراتة، ليبيا"
-                : "Sudaf Engineering Consultancy · Misurata, Libya"}
+              {ar ? home.eyebrowAr : home.eyebrow}
             </span>
             <h1>
-              {ar
-                ? "نُهندس البنية التحتية التي تدفع ليبيا إلى الأمام"
-                : "Engineering the infrastructure that moves Libya forward"}
+              {ar ? home.heroTitleAr : home.heroTitle}
             </h1>
             <p>
-              {ar
-                ? "نقدم خدمات تخطيط النقل وهندسة المرور وتصميم البنية التحتية وإعداد مستندات المشاريع للجهات العامة والخاصة، وفق المعايير الدولية وباستخدام أحدث أدوات النمذجة."
-                : "We deliver transport planning, traffic engineering, infrastructure design, and project documentation for public and private clients — built on international standards and advanced modeling tools."}
+              {ar ? home.heroTextAr : home.heroText}
             </p>
 
             <div className="hero-buttons">
@@ -779,6 +785,7 @@ function HomePage() {
       </section>
 
       <NumbersBand />
+      <NewsSection />
       <ServiceIndex />
       <PillarsSection />
       <ToolsMarquee />
@@ -789,6 +796,7 @@ function HomePage() {
 }
 
 function AboutPage() {
+  const { services, about } = useContent();
   const { ar } = useLang();
 
   return (
@@ -829,6 +837,7 @@ function AboutPage() {
 }
 
 function ServicesPage() {
+  const { services } = useContent();
   const { ar, lang } = useLang();
   const [selectedService, setSelectedService] = useState(null);
 
@@ -960,6 +969,7 @@ function ProjectsPage() {
 }
 
 function ContactPage() {
+  const { contact } = useContent();
   const { ar, lang } = useLang();
   const { search } = useLocation();
   const sent = new URLSearchParams(search).has("sent");
@@ -987,9 +997,7 @@ function ContactPage() {
                 <div>
                   <strong>{ar ? "العنوان" : "Address"}</strong>
                   <span>
-                    {ar
-                      ? "ليبيا، مصراتة، شارع طرابلس، بجانب مصرف الجمهورية"
-                      : "Tripoli Street, beside Jumhouria Bank, Misurata, Libya"}
+                    {ar ? contact.addressAr : contact.address}
                   </span>
                   <a href={contact.mapUrl} target="_blank" rel="noreferrer">
                     {ar ? "فتح على خرائط Google" : "Open in Google Maps"}
@@ -1137,6 +1145,92 @@ function ToolsPage() {
   );
 }
 
+// ---------- news (written in the content dashboard; nothing is shown until an item is published)
+function newsDate(d, ar) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return "";
+  try {
+    return new Intl.DateTimeFormat(ar ? "ar-LY-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  } catch {
+    return d;
+  }
+}
+
+function NewsCard({ item, ar, full }) {
+  const title = ar ? item.titleAr || item.title : item.title || item.titleAr;
+  const body = (ar ? item.bodyAr || item.body : item.body || item.bodyAr) || "";
+  const paras = body.split(/\n+/).filter(Boolean);
+  return (
+    <article className={"news-card reveal" + (full ? " full" : "")} id={item.id}>
+      {item.img && <img src={item.img} alt="" loading="lazy" />}
+      <div className="news-card-body">
+        <time dateTime={item.date}>{newsDate(item.date, ar)}</time>
+        <h3>{title}</h3>
+        {full ? paras.map((p, i) => <p key={i}>{p}</p>) : paras[0] && <p className="news-clip">{paras[0]}</p>}
+      </div>
+    </article>
+  );
+}
+
+function NewsSection() {
+  const { news } = useContent();
+  const { ar, lang } = useLang();
+  if (!news.length) return null;
+  return (
+    <section className="section news-section">
+      <div className="container">
+        <div className="news-head reveal">
+          <h2>{ar ? "آخر الأخبار" : "Latest news"}</h2>
+          <Link to={pagePath("news", lang)} className="text-link">
+            {ar ? "كل الأخبار" : "All news"}
+          </Link>
+        </div>
+        <div className="news-grid">
+          {news.slice(0, 3).map((n) => (
+            <Link key={n.id} to={`${pagePath("news", lang)}#${n.id}`} className="news-link">
+              <NewsCard item={n} ar={ar} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NewsPage() {
+  const { news } = useContent();
+  const { ar } = useLang();
+  return (
+    <>
+      <PageHeader
+        title={ar ? "الأخبار" : "News"}
+        subtitle={ar ? "أخبار سدف للاستشارات الهندسية وإصداراتها." : "News and announcements from Sudaf Engineering Consultancy."}
+      />
+      <section className="section">
+        <div className="container news-list">
+          {news.length ? (
+            news.map((n) => <NewsCard key={n.id} item={n} ar={ar} full />)
+          ) : (
+            <p className="center-text">{ar ? "لا توجد أخبار منشورة حاليًا." : "No news has been published yet."}</p>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
+
+// Shown only to a signed-in editor who opened the site from the dashboard's "preview" button.
+function PreviewBar() {
+  const { preview } = useContent();
+  if (!preview) return null;
+  return (
+    <div className="preview-bar" dir="rtl">
+      <span>معاينة المسودة: هذا المحتوى غير منشور ولا يراه الزوار.</span>
+      <a href="/admin">العودة إلى لوحة التحكم</a>
+      <button type="button" onClick={endPreview}>إنهاء المعاينة</button>
+    </div>
+  );
+}
+
 function NotFoundPage() {
   const { ar, lang } = useLang();
 
@@ -1157,6 +1251,7 @@ const pageComponents = {
   services: ServicesPage,
   projects: ProjectsPage,
   contact: ContactPage,
+  news: NewsPage,
   tools: ToolsPage,
 };
 
@@ -1189,6 +1284,7 @@ function App() {
 
       <Footer />
       <WhatsAppButton />
+      <PreviewBar />
     </div>
   );
 }

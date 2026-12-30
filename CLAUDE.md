@@ -37,6 +37,19 @@ Live at https://www.sudaf.ly. Owner communicates in Arabic.
   confirm thresholds against current editions.
 - `src/RoundaboutTool.jsx` — UK/US tabs, blueprint-style SVG diagrams, sliders, results, pass/review/fail checklist.
 
+## Content dashboard (`/admin`, branch `test/content-dashboard`, NOT live until the owner approves)
+- `api/admin.js` — Arabic dashboard served at `/admin` (rewrite in `vercel.json`): sign-in, roles (main administrator from
+  env `ADMIN_USER`/`ADMIN_PASS`, plus `admin`/`editor` accounts), activity record, edit forms for home, services, projects,
+  news and contact. Same look and methods as the admin panel of misrata.sudaf.ly (`api/_lib/css.js` is its CSS).
+  Editors save a draft; only an administrator publishes. `SCHEMA` in that file lists the editable fields.
+- `api/content.js` — published content for the pages (CDN-cached 10 min); `?draft=1` + dashboard session = draft preview.
+  `api/media.js` — uploaded pictures. `api/_lib/core.js` — private Blob store, sessions, lockout, log.
+- Store: Vercel Blob `sudaf-site-content` (private). Preview deployments write under `test/`, production at the root.
+  Needs env `BLOB_READ_WRITE_TOKEN`, `AUTH_SECRET` (16+ chars), `ADMIN_USER`, `ADMIN_PASS`.
+- `src/contentDefaults.js` — built-in content in the dashboard's shape; `src/content.jsx` — `useContent()` gives the pages
+  the built-in content overlaid with what was published (whole sections). Use it instead of importing from `data.js`.
+- News: `NewsSection` (home) and `/news` appear only when a news item is published; the page is left out of the sitemap.
+
 ## Design language (phase-1 refresh, Oct 2026)
 Navy `#0c1f33` / gold `#d6b46a`, fonts Alexandria (headings, weight 500) + Cairo (body) — owner chose these fonts.
 Pill buttons with circular arrow badge (`ArrowBadge`), hairline numbered section labels (`SectionLabel`),

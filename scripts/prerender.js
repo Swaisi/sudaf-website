@@ -46,7 +46,7 @@ for (const page of pages) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = pages.flatMap((page) =>
+const urls = pages.filter((page) => !page.noSitemap).flatMap((page) =>
   ["en", "ar"].map(
     (lang) => `  <url>
     <loc>${SITE_URL}${pagePath(page.path, lang)}</loc>
