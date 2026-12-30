@@ -227,7 +227,6 @@ export const contact = {
   ],
   whatsapp: "https://wa.me/218914054929",
   email: "info@sudaf.ly",
-  studiesEmail: "radwan@sudaf.ly",
   mapUrl: "https://maps.app.goo.gl/wbtTLSKjN8kTN2269",
 };
 

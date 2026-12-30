@@ -452,7 +452,7 @@ function MasarBanner() {
 // Free entry to the platform ended at this moment (30 Dec 2026, 16:45 Libya time; closed early by the owner);
 // the platform enforces it itself, this only switches the wording here back to approved accounts.
 const MASAR_FREE_UNTIL = Date.parse("2026-12-30T14:45:00Z");
-const MASAR_FEEDBACK_EMAIL = "radwan@sudaf.ly";
+const MASAR_FEEDBACK_EMAIL = "info@sudaf.ly";
 
 function MisrataPlatform() {
   const { ar } = useLang();
@@ -1021,10 +1021,6 @@ function ContactPage() {
                 <div>
                   <strong>{ar ? "البريد الإلكتروني" : "Email"}</strong>
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                  <span className="muted small">
-                    {ar ? "الدراسات والتصاميم:" : "Studies & designs:"}{" "}
-                    <a href={`mailto:${contact.studiesEmail}`}>{contact.studiesEmail}</a>
-                  </span>
                 </div>
               </li>
             </ul>
